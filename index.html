@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Mandrágora - Centro Cultural y Colectivo Teatral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a1f3a;
+  --navy-dark: #0d1025;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-pale: #f5e4b0;
+  --orange: #d4601a;
+  --cream: #f2e8d5;
+  --white: #ffffff;
+  --shadow: rgba(0,0,0,0.6);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  background: var(--navy-dark);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-dark); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===== HEADER ===== */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: linear-gradient(180deg, rgba(13,16,37,0.98) 0%, rgba(13,16,37,0.92) 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.logo-text {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+}
+.logo-text span {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--gold-pale);
+  letter-spacing: 0.15em;
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+}
+
+.social-icons-top {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.social-icons-top a {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.75rem;
+  transition: all 0.3s;
+}
+.social-icons-top a:hover {
+  background: var(--gold);
+  color: var(--navy-dark);
+  border-color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+nav a {
+  color: var(--gold-pale);
+  text-decoration: none;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 0.4rem 0.7rem;
+  border-radius: 2px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+nav a:hover, nav a.active {
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: var(--gold);
+  transition: all 0.3s;
+}
+
+/* ===== MOBILE NAV ===== */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 70px; left: 0; right: 0;
+  background: rgba(13,16,37,0.98);
+  padding: 1rem;
+  z-index: 999;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  color: var(--gold-pale);
+  text-decoration: none;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  padding: 0.6rem 1rem;
+  border-radius: 2px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  border-left: 2px solid transparent;
+}
+.mobile-nav a:hover {
+  color: var(--gold);
+  border-left-color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+
+/* ===== SECTIONS ===== */
+section {
+  display: none;
+  min-height: 100vh;
+  padding-top: 70px;
+}
+section.active { display: block; }
+
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(212,96,26,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, var(--navy-dark) 0%, #141830 50%, var(--navy-dark) 100%);
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(201,168,76,0.02) 40px,
+    rgba(201,168,76,0.02) 41px
+  );
+}
+
+.medallion {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 40px rgba(201,168,76,0.3), 0 0 80px rgba(201,168,76,0.1);
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+  animation: pulse-glow 3s ease-in-out infinite;
+  object-fit: cover;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 40px rgba(201,168,76,0.3), 0 0 80px rgba(201,168,76,0.1); }
+  50% { box-shadow: 0 0 60px rgba(201,168,76,0.5), 0 0 120px rgba(201,168,76,0.2); }
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--gold);
+  text-shadow: 0 2px 20px rgba(201,168,76,0.4);
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--gold-pale);
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text {
+  max-width: 680px;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #c8d0e8;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 2rem;
+}
+
+.hero-years {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+
+.hero-motto {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 10px rgba(201,168,76,0.3);
+}
+
+/* ===== PAGE BANNER ===== */
+.page-banner {
+  background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 100%);
+  padding: 3rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-banner::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.page-banner-inner {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  background: linear-gradient(180deg, rgba(13,16,37,0.8) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.page-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  color: var(--gold);
+  text-shadow: 0 2px 15px rgba(201,168,76,0.3);
+  line-height: 1.3;
+}
+
+/* ===== CONTENT AREA ===== */
+.content-area {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* ===== CONVOCATORIA CARDS ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.conv-card {
+  background: linear-gradient(135deg, rgba(26,31,58,0.9) 0%, rgba(20,24,48,0.95) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.4s;
+  position: relative;
+}
+
+.conv-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.conv-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,168,76,0.5);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 20px rgba(201,168,76,0.1);
+}
+.conv-card:hover::before { opacity: 1; }
+
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%) contrast(1.05);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #b8c0d8;
+  margin-bottom: 1rem;
+}
+
+.card-deadline {
+  display: inline-block;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2px;
+  margin-bottom: 0.8rem;
+}
+
+.card-contact {
+  font-size: 0.8rem;
+  color: var(--gold-pale);
+  font-style: italic;
+}
+
+/* ===== ADD SECTION BUTTON ===== */
+.admin-bar {
+  background: rgba(201,168,76,0.05);
+  border: 1px dashed rgba(201,168,76,0.3);
+  border-radius: 4px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.admin-bar h3 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 100%);
+  color: var(--navy-dark);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(201,168,76,0.3);
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(5px);
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 4px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal h2 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.modal-close:hover { background: var(--gold); color: var(--navy-dark); }
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gold-pale);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 2px;
+  padding: 0.6rem 0.8rem;
+  color: var(--cream);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+
+.form-group textarea { min-height: 100px; resize: vertical; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 100%);
+  color: var(--navy-dark);
+  border: none;
+  padding: 0.8rem;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ===== ETACC ===== */
+.etacc-hero {
+  background: linear-gradient(135deg, rgba(26,31,58,0.9) 0%, rgba(20,24,48,0.95) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.etacc-logo-area {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.etacc-badge {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.etacc-info h3 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.etacc-info p {
+  color: #b8c0d8;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.etacc-text {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: #b8c0d8;
+}
+
+.etacc-text p { margin-bottom: 1rem; }
+
+.highlight-box {
+  background: rgba(201,168,76,0.08);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--gold-pale);
+}
+
+/* ===== RESIDENCIA ===== */
+.residencia-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 700px) {
+  .residencia-content { grid-template-columns: 1fr; }
+}
+
+.residencia-img {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid rgba(201,168,76,0.2);
+  object-fit: cover;
+  height: 280px;
+}
+
+.residencia-text h3 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.residencia-text p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #b8c0d8;
+  margin-bottom: 1rem;
+}
+
+.req-list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.req-list li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.9rem;
+  color: #b8c0d8;
+  line-height: 1.7;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+
+.req-list li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.6rem;
+  top: 0.65rem;
+}
+
+/* ===== MEDIA ===== */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.video-card {
+  background: rgba(26,31,58,0.8);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.video-embed {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+}
+
+.video-info {
+  padding: 1rem;
+}
+
+.video-info h4 {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  color: var(--gold-pale);
+  font-size: 0.95rem;
+}
+
+.add-video-form {
+  background: rgba(26,31,58,0.6);
+  border: 1px dashed rgba(201,168,76,0.3);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.add-video-form h3 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.video-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.8rem;
+  align-items: end;
+}
+
+@media (max-width: 600px) {
+  .video-input-row { grid-template-columns: 1fr; }
+}
+
+.yt-channel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,0,0,0.15);
+  border: 1px solid rgba(255,80,80,0.3);
+  color: #ff8080;
+  padding: 0.6rem 1rem;
+  border-radius: 2px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s;
+}
+.yt-channel-link:hover {
+  background: rgba(255,0,0,0.25);
+  color: #ffaaaa;
+}
+
+/* ===== TALLERES ===== */
+.talleres-intro {
+  background: linear-gradient(135deg, rgba(26,31,58,0.9) 0%, rgba(20,24,48,0.95) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: #b8c0d8;
+}
+
+/* ===== CONTACTO / FOOTER ===== */
+footer {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+  border-top: 1px solid rgba(201,168,76,0.2);
+  padding: 3rem 2rem 2rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.footer-sub {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  color: var(--gold-pale);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-map {
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(201,168,76,0.2);
+}
+
+.footer-map iframe {
+  width: 100%;
+  height: 250px;
+  border: none;
+  display: block;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-social a {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+.footer-social a:hover {
+  background: var(--gold);
+  color: var(--navy-dark);
+  transform: translateY(-2px);
+}
+
+.footer-contact {
+  font-size: 0.85rem;
+  color: #8090b0;
+  margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+  font-size: 0.75rem;
+  color: #506080;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  text-decoration: none;
+  font-size: 1.6rem;
+  z-index: 999;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: all 0.3s;
+  animation: bounce-in 1s ease 2s both;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(37,211,102,0.6);
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== DELETE BTN ===== */
+.btn-delete {
+  background: rgba(180,50,50,0.15);
+  border: 1px solid rgba(180,50,50,0.3);
+  color: #cc7777;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  font-family: 'Libre Baskerville', serif;
+  transition: all 0.3s;
+}
+.btn-delete:hover {
+  background: rgba(180,50,50,0.3);
+  color: #ffaaaa;
+}
+
+/* ===== LOCATION INFO ===== */
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  color: var(--gold-pale);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+/* ===== BANDS IMG ===== */
+.bands-img-wide {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(201,168,76,0.2);
+  margin-bottom: 2rem;
+  filter: grayscale(20%);
+}
+
+/* ===== SECTION DIVIDER ===== */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  color: var(--gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .card-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .logo-text { font-size: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+  .social-icons-top { display: none; }
+}
+
+/* ===== FADE IN ===== */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.6s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="social-icons-top">
+      <a href="https://www.instagram.com/mandragora.cl" target="_blank" title="Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/share/1En9wSpqd2/" target="_blank" title="Facebook">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@LaMandragoraCC" target="_blank" title="YouTube">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      </a>
+    </div>
+    <div class="logo-text">La Mandrágora<span>Centro Cultural y Colectivo Teatral</span></div>
+  </div>
+  <nav>
+    <a href="#" class="active" onclick="showSection('home',this)">Inicio</a>
+    <a href="#" onclick="showSection('convocatorias',this)">Convocatorias</a>
+    <a href="#" onclick="showSection('etacc',this)">ETACC</a>
+    <a href="#" onclick="showSection('residencia',this)">Residencia</a>
+    <a href="#" onclick="showSection('talleres',this)">Talleres</a>
+    <a href="#" onclick="showSection('media',this)">Media</a>
+    <a href="#" onclick="showSection('contacto',this)">Contacto</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showSection('home',null);toggleMobileNav()">Inicio</a>
+  <a href="#" onclick="showSection('convocatorias',null);toggleMobileNav()">Convocatorias</a>
+  <a href="#" onclick="showSection('etacc',null);toggleMobileNav()">ETACC</a>
+  <a href="#" onclick="showSection('residencia',null);toggleMobileNav()">Residencia</a>
+  <a href="#" onclick="showSection('talleres',null);toggleMobileNav()">Talleres</a>
+  <a href="#" onclick="showSection('media',null);toggleMobileNav()">Media</a>
+  <a href="#" onclick="showSection('contacto',null);toggleMobileNav()">Contacto</a>
+</div>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <img src="/mnt/user-data/uploads/6.jpg" class="medallion" alt="La Mandrágora" onerror="this.style.display='none'">
+    <h1 class="hero-title">La Mandrágora</h1>
+    <p class="hero-subtitle">Centro Cultural y Colectivo Teatral</p>
+    <div class="hero-years">2001 — 2026 · 25 años</div>
+    <p class="hero-text">
+      Sean todos bienvenidos al Centro Cultural y Colectivo Teatral La Mandrágora. Funcionamos desde el año 2001 como organización social comunitaria, que a partir del año 2004 nos instalamos y radicamos en la población de Achupallas de Viña del Mar — Chile.
+    </p>
+    <div class="hero-motto">¡Que viva el arte en nuestras poblaciones!</div>
+  </div>
+</section>
+
+<!-- ===== CONVOCATORIAS ===== -->
+<section id="convocatorias">
+  <div class="page-banner">
+    <div class="page-banner-inner"></div>
+    <h1 class="page-title">Convocatorias Abiertas</h1>
+  </div>
+  <div class="content-area">
+
+    <div class="admin-bar">
+      <h3>⚙ Panel de Administración</h3>
+      <button class="btn-add" onclick="openModal('convocatoria')">+ Agregar Nueva Convocatoria</button>
+    </div>
+
+    <div class="card-grid" id="convocatoriasGrid">
+
+      <!-- CARD: BANDAS -->
+      <div class="conv-card fade-up">
+        <img src="/mnt/user-data/uploads/1.jpg" class="card-img" alt="Encuentro de Bandas" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%231a1f3a%22 width=%22400%22 height=%22200%22/></svg>'">
+        <div class="card-body">
+          <h3 class="card-title">Encuentro de Bandas Sumergentes</h3>
+          <p class="card-text">Convocamos a bandas y artistas independientes que quieran ser parte del ciclo de Conciertos y Tokatas en La Mandrágora y en el territorio de Achupallas y Santa Julia, en Viña del Mar - Chile.</p>
+          <div class="card-contact">+ info: cclamandragora@gmail.com</div>
+        </div>
+      </div>
+
+      <!-- CARD: RESIDENCIA ARTISTICA -->
+      <div class="conv-card fade-up" style="animation-delay:0.1s">
+        <img src="/mnt/user-data/uploads/2.jpg" class="card-img" alt="Residencia Artística" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%231a1f3a%22 width=%22400%22 height=%22200%22/></svg>'">
+        <div class="card-body">
+          <h3 class="card-title">Convocatoria Residencia Artística</h3>
+          <p class="card-text">Se encuentra abierta la convocatoria para artistas de diferentes latitudes que deseen participar de un periodo de residencia artística de creación y colaboración cultural en la sede de La Mandrágora, ubicada en Achupallas, Viña del Mar - Chile.</p>
+          <div class="card-deadline">Postulaciones hasta el 30 de abril</div>
+          <div class="card-contact">+ info: cclamandragora@gmail.com</div>
+        </div>
+      </div>
+
+      <!-- CARD: TALLERES -->
+      <div class="conv-card fade-up" style="animation-delay:0.2s">
+        <img src="/mnt/user-data/uploads/3.jpg" class="card-img" alt="Talleres y Cultura Territorial" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%231a1f3a%22 width=%22400%22 height=%22200%22/></svg>'">
+        <div class="card-body">
+          <h3 class="card-title">Talleres y Cultura Territorial</h3>
+          <p class="card-text">Convocatoria para talleristas, personas voluntarias y practicantes de diversas profesiones, oficios y disciplinas que quieran aportar en el trabajo cultural y territorial que desarrolla La Mandrágora durante el periodo 2026 - 2027.</p>
+          <div class="card-deadline">Postulaciones hasta el 30 de abril</div>
+          <div class="card-contact">+ info: cclamandragora@gmail.com</div>
+        </div>
+      </div>
+
+      <!-- CARD: COLECTIVO TEATRAL -->
+      <div class="conv-card fade-up" style="animation-delay:0.3s">
+        <img src="/mnt/user-data/uploads/4.jpg" class="card-img" alt="Colectivo Teatral" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%231a1f3a%22 width=%22400%22 height=%22200%22/></svg>'">
+        <div class="card-body">
+          <h3 class="card-title">Convocatoria Colectivo Teatral</h3>
+          <p class="card-text">Ven a ser parte de nuestro Colectivo Teatral, para presentar funciones artísticas en diferentes espacios y territorios durante el año 2026 y 2027.</p>
+          <div class="card-deadline">Postulaciones hasta el 30 de abril</div>
+          <div class="card-contact">+info: cclamandragora@gmail.com</div>
+        </div>
+      </div>
+
+      <!-- CARD: MEJORAMIENTO -->
+      <div class="conv-card fade-up" style="animation-delay:0.4s">
+        <img src="/mnt/user-data/uploads/7.jpg" class="card-img" alt="Mejoramiento de Espacios" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%231a1f3a%22 width=%22400%22 height=%22200%22/></svg>'">
+        <div class="card-body">
+          <h3 class="card-title">Mejoramiento de Espacios Mandrágora</h3>
+          <p class="card-text">Convocamos a personas que quieran sumarse a las jornadas de construcción y mejoramiento de espacios que se desarrollarán en La Mandrágora a partir de 25 de abril y a lo largo del año.</p>
+          <div class="card-deadline">A partir del 25 de abril</div>
+          <div class="card-contact">+ info: cclamandragora@gmail.com</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ETACC ===== -->
+<section id="etacc">
+  <div class="page-banner">
+    <div class="page-banner-inner"></div>
+    <h1 class="page-title">Convocatoria ETACC 2026</h1>
+  </div>
+  <div class="content-area">
+    <div class="etacc-hero fade-up">
+      <div class="etacc-logo-area">
+        <img src="/mnt/user-data/uploads/5.jpg" class="etacc-badge" alt="ETACC" onerror="this.style.display='none'">
+        <div class="etacc-info">
+          <h3>XVIII Encuentro Internacional de Teatro Achupallas<br>"Cerros de Culturas"</h3>
+          <p>Hasta el 30 de junio se encuentra abierta la convocatoria de artistas y agrupaciones artísticas locales e internacionales que quieran participar del XVIII ETACC, que se desarrollará del 1 al 8 de noviembre de 2026 y celebra los 25 años del Centro Cultural y Colectivo Teatral La Mandrágora.</p>
+        </div>
+      </div>
+      <div class="card-deadline">Postulaciones hasta el 30 de junio · Bases: encuentroteatroachupallas@gmail.com</div>
+    </div>
+
+    <div class="section-divider">¿Qué es ETACC?</div>
+
+    <div class="etacc-text fade-up">
+      <p>El Encuentro de Teatro, se realizará entre los días 24 de octubre y 03 de noviembre en los sectores de Achupallas, Santa Julia, Miraflores, entre otros de nuestra comuna, contando con la participación de compañías de teatro nacionales e internacionales, que mostrarán sus obras, dictarán talleres y charlas de manera totalmente gratuita a la población.</p>
+
+      <div class="highlight-box">
+        ETACC es un espacio de creación y oportunidad para el desarrollo de las expresiones artísticas, ante la desafortunada posición que ocupa el arte en nuestra sociedad y la necesidad de éste para la humanización y el desarrollo integral del ser.
+      </div>
+
+      <p>ETACC se destaca por ser un referente del arte teatral chileno y por ser uno de los eventos teatrales más grande de la región de Valparaíso que genera un real compromiso y vinculación del arte con su entorno social ya que se desarrolla íntegramente en una población utilizando los espacios públicos, transformándolos en espacios de encuentro social.</p>
+      <p>Estos días se convierten en momentos mágicos de rito y carnaval, en torno a la cultura poblacional.</p>
+    </div>
+
+    <div class="admin-bar" style="margin-top:2rem">
+      <h3>⚙ Administración ETACC</h3>
+      <button class="btn-add" onclick="openModal('etacc')">+ Agregar Edición / Información</button>
+    </div>
+    <div id="etaccExtra"></div>
+  </div>
+</section>
+
+<!-- ===== RESIDENCIA ===== -->
+<section id="residencia">
+  <div class="page-banner">
+    <div class="page-banner-inner"></div>
+    <h1 class="page-title">Residencia Socio-Artística</h1>
+  </div>
+  <div class="content-area">
+    <div class="residencia-content fade-up">
+      <div>
+        <img src="/mnt/user-data/uploads/2.jpg" class="residencia-img" alt="Residencia" onerror="this.style.display='none'">
+      </div>
+      <div class="residencia-text">
+        <h3>Proyecto Residencia Mandrágora</h3>
+        <p>Año a Año, el Centro Cultural y Colectivo Teatral La Mandrágora convoca a todas las personas interesadas en ser parte del Proyecto Residencia Socio-Artística.</p>
+        <p>La generación de este espacio tiene como fin, ofrecer a estudiantes, artistas, profesionales, trabajadores(as), una oportunidad de residencia gratuita para el desarrollo de sus capacidades y para el fortalecimiento del vínculo entre los integrantes de la residencia y su entorno.</p>
+      </div>
+    </div>
+
+    <div class="section-divider">Antecedentes Generales</div>
+
+    <div class="residencia-text fade-up" style="max-width:800px">
+      <p>El Centro Cultural y Colectivo Teatral La Mandrágora invita a presentar sus postulaciones a quienes estén interesados en ser parte de la Residencia Mandrágora, a través del Alojamiento gratuito, en periodo de 3, 6 ó 12 meses. Plazo en que los seleccionados deberán realizar sus intervenciones socio–artísticas educativas, de forma voluntaria para la comunidad.</p>
+    </div>
+
+    <div class="section-divider">Requisitos</div>
+
+    <ul class="req-list fade-up">
+      <li>Ser Estudiantes, profesionales y trabajadores(as) que se sientan identificados con el Proyecto Mandrágora y su quehacer ligado a las esferas artísticas, sociales, culturales, educativas, psicológicas, políticas.</li>
+      <li>Capacidad en: Trabajo en Equipo, Resolución de Conflictos, Pro-actividad, autocrítica, valoración y vinculación con la Población, visión crítica de la sociedad y las problemáticas contingentes.</li>
+      <li>Tener disponibilidad para implicarse con las acciones que se generen desde la organización durante el tiempo de permanencia.</li>
+      <li>Participar del proceso de selección que señale la organización.</li>
+    </ul>
+
+    <div class="section-divider">Proceso de Selección</div>
+
+    <ul class="req-list fade-up">
+      <li>Curriculum vitae</li>
+      <li>Carta de motivación personal para participar de este proyecto.</li>
+      <li>Asistir a entrevista personal que se desarrollará en el Centro Cultural y se coordinará con los participantes.</li>
+      <li>Participar de una instancia creativa grupal que se generará en la organización.</li>
+    </ul>
+
+    <div class="admin-bar" style="margin-top:2rem">
+      <h3>⚙ Administración Residencia</h3>
+      <button class="btn-add" onclick="openModal('residencia')">+ Agregar Convocatoria de Residencia</button>
+    </div>
+    <div id="residenciaExtra"></div>
+  </div>
+</section>
+
+<!-- ===== TALLERES ===== -->
+<section id="talleres">
+  <div class="page-banner">
+    <div class="page-banner-inner"></div>
+    <h1 class="page-title">Talleres y Cultura Territorial</h1>
+  </div>
+  <div class="content-area">
+    <div class="talleres-intro fade-up">
+      <strong style="color:var(--gold-pale)">Hasta el 30 de abril</strong> se encuentra abierta la convocatoria para talleristas, personas voluntarias y practicantes de diversas profesiones, oficios y disciplinas que quieran aportar en el trabajo cultural y territorial que desarrolla La Mandrágora durante el periodo 2026 - 2027.
+    </div>
+
+    <div class="admin-bar">
+      <h3>⚙ Panel de Administración — Talleres</h3>
+      <button class="btn-add" onclick="openModal('taller')">+ Agregar Nuevo Taller</button>
+    </div>
+
+    <div class="card-grid" id="talleresGrid">
+      <div class="conv-card fade-up">
+        <img src="/mnt/user-data/uploads/3.jpg" class="card-img" alt="Talleres" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%231a1f3a%22 width=%22400%22 height=%22200%22/></svg>'">
+        <div class="card-body">
+          <h3 class="card-title">Cultura Territorial 2026-2027</h3>
+          <p class="card-text">Buscamos artistas, educadores y voluntarios de diversas disciplinas para sumarse al trabajo cultural comunitario de La Mandrágora en los territorios de Achupallas y Santa Julia.</p>
+          <div class="card-deadline">Postulaciones hasta el 30 de abril</div>
+          <div class="card-contact">+ info: cclamandragora@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEDIA ===== -->
+<section id="media">
+  <div class="page-banner">
+    <div class="page-banner-inner"></div>
+    <h1 class="page-title">Media · Videos</h1>
+  </div>
+  <div class="content-area">
+
+    <a href="https://www.youtube.com/@LaMandragoraCC" target="_blank" class="yt-channel-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      Ver Canal de YouTube — La Mandrágora
+    </a>
+
+    <div class="add-video-form">
+      <h3>⚙ Agregar Video de YouTube</h3>
+      <div class="video-input-row">
+        <div class="form-group" style="margin:0">
+          <label>URL o ID del video de YouTube</label>
+          <input type="text" id="ytUrlInput" placeholder="https://www.youtube.com/watch?v=... o ID del video">
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Título</label>
+          <input type="text" id="ytTitleInput" placeholder="Título del video">
+        </div>
+        <button class="btn-add" onclick="addVideo()" style="align-self:flex-end">Agregar</button>
+      </div>
+    </div>
+
+    <div class="video-grid" id="videoGrid">
+      <!-- Default video -->
+      <div class="video-card fade-up" id="vid_default">
+        <iframe class="video-embed" src="https://www.youtube.com/embed?listType=user_uploads&list=LaMandragoraCC" allowfullscreen></iframe>
+        <div class="video-info">
+          <h4>Canal La Mandrágora — Videos Recientes</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="page-banner">
+    <div class="page-banner-inner"></div>
+    <h1 class="page-title">Contacto y Ubicación</h1>
+  </div>
+  <div class="content-area" style="text-align:center; max-width:800px">
+    <div class="location-info">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Achupallas, Viña del Mar — Chile
+    </div>
+
+    <div class="footer-map">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d214125.54063207895!2d-71.7612561!3d-33.0113789!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9689dc1edb1dc0ff%3A0xd743a704678cd698!2sCentro%20Cultural%20La%20Mandragora!5e0!3m2!1ses!2scl!4v1776650424242!5m2!1ses!2scl"
+        width="100%" height="300" style="border:none" allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <p style="color:#b8c0d8; font-size:0.95rem; line-height:1.8; margin-bottom:1.5rem">
+      Para más información sobre nuestras actividades, convocatorias y proyectos, no dudes en contactarnos.
+    </p>
+    <p style="color:var(--gold-pale); margin-bottom:0.5rem">📧 cclamandragora@gmail.com</p>
+    <p style="color:var(--gold-pale); margin-bottom:0.5rem">📧 encuentroteatroachupallas@gmail.com <span style="color:#8090b0; font-size:0.8rem">(ETACC)</span></p>
+    <p style="color:var(--gold-pale)">📞 +56 9 9710 3418</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">La Mandrágora</div>
+  <div class="footer-sub">Centro Cultural y Colectivo Teatral · Achupallas, Viña del Mar</div>
+
+  <div class="footer-social">
+    <a href="https://www.instagram.com/mandragora.cl" target="_blank" title="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/share/1En9wSpqd2/" target="_blank" title="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@LaMandragoraCC" target="_blank" title="YouTube">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    </a>
+    <a href="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d214125.54063207895!2d-71.7612561!3d-33.0113789!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9689dc1edb1dc0ff%3A0xd743a704678cd698!2sCentro%20Cultural%20La%20Mandragora!5e0!3m2!1ses!2scl!4v1776650424242!5m2!1ses!2scl" target="_blank" title="Ubicación">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    </a>
+  </div>
+
+  <div class="footer-contact">cclamandragora@gmail.com · +56 9 9710 3418</div>
+  <div class="footer-contact">Achupallas, Viña del Mar — Chile · Desde 2001</div>
+
+  <div class="footer-bottom">
+    © 2026 Centro Cultural y Colectivo Teatral La Mandrágora · ¡Que viva el arte en nuestras poblaciones!
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP ===== -->
+<a href="https://wa.me/56997103418" target="_blank" class="whatsapp-float" title="Contáctanos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Agregar Nueva Sección</h2>
+    <div id="modalForm"></div>
+  </div>
+</div>
+
+<script>
+// ===== NAVIGATION =====
+function showSection(id, linkEl) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ===== MODAL =====
+let currentModalType = '';
+
+function openModal(type) {
+  currentModalType = type;
+  const titles = {
+    convocatoria: 'Agregar Nueva Convocatoria',
+    taller: 'Agregar Nuevo Taller',
+    etacc: 'Agregar Información ETACC',
+    residencia: 'Agregar Convocatoria de Residencia'
+  };
+  document.getElementById('modalTitle').textContent = titles[type] || 'Agregar Sección';
+  document.getElementById('modalForm').innerHTML = buildForm(type);
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function buildForm(type) {
+  const imageField = `
+    <div class="form-group">
+      <label>URL de Imagen</label>
+      <input type="text" id="fImg" placeholder="https://... (URL de imagen)">
+    </div>`;
+
+  const baseFields = `
+    ${imageField}
+    <div class="form-group">
+      <label>Título</label>
+      <input type="text" id="fTitle" placeholder="Título de la sección">
+    </div>
+    <div class="form-group">
+      <label>Descripción</label>
+      <textarea id="fDesc" placeholder="Descripción detallada..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fecha Límite (opcional)</label>
+        <input type="text" id="fDeadline" placeholder="ej: 30 de junio">
+      </div>
+      <div class="form-group">
+        <label>Contacto</label>
+        <input type="text" id="fContact" placeholder="email@dominio.com">
+      </div>
+    </div>
+    <button class="btn-submit" onclick="submitForm()">Guardar y Publicar</button>`;
+
+  return baseFields;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function submitForm() {
+  const title = document.getElementById('fTitle')?.value?.trim();
+  const desc = document.getElementById('fDesc')?.value?.trim();
+  const img = document.getElementById('fImg')?.value?.trim();
+  const deadline = document.getElementById('fDeadline')?.value?.trim();
+  const contact = document.getElementById('fContact')?.value?.trim();
+
+  if (!title || !desc) {
+    alert('Por favor completa el título y la descripción.');
+    return;
+  }
+
+  const card = createCard({ title, desc, img, deadline, contact });
+  const id = 'card_' + Date.now();
+  card.id = id;
+
+  const grids = {
+    convocatoria: 'convocatoriasGrid',
+    taller: 'talleresGrid',
+    etacc: 'etaccExtra',
+    residencia: 'residenciaExtra'
+  };
+
+  const grid = document.getElementById(grids[currentModalType]);
+  if (grid) grid.appendChild(card);
+
+  closeModal();
+}
+
+function createCard({ title, desc, img, deadline, contact }) {
+  const card = document.createElement('div');
+  card.className = 'conv-card fade-up';
+
+  let imgHtml = '';
+  if (img) {
+    imgHtml = `<img src="${img}" class="card-img" alt="${title}" onerror="this.style.display='none'">`;
+  }
+
+  let deadlineHtml = deadline ? `<div class="card-deadline">Postulaciones hasta el ${deadline}</div>` : '';
+  let contactHtml = contact ? `<div class="card-contact">${contact}</div>` : '';
+
+  card.innerHTML = `
+    ${imgHtml}
+    <div class="card-body">
+      <h3 class="card-title">${title}</h3>
+      <p class="card-text">${desc}</p>
+      ${deadlineHtml}
+      ${contactHtml}
+      <button class="btn-delete" onclick="this.closest('.conv-card').remove()">✕ Eliminar</button>
+    </div>`;
+
+  return card;
+}
+
+// ===== VIDEOS =====
+function addVideo() {
+  const raw = document.getElementById('ytUrlInput').value.trim();
+  const title = document.getElementById('ytTitleInput').value.trim() || 'Video de La Mandrágora';
+
+  if (!raw) { alert('Por favor ingresa una URL o ID de YouTube.'); return; }
+
+  let videoId = raw;
+  const match = raw.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+  if (match) videoId = match[1];
+
+  const id = 'vid_' + Date.now();
+  const card = document.createElement('div');
+  card.className = 'video-card fade-up';
+  card.id = id;
+  card.innerHTML = `
+    <iframe class="video-embed" src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe>
+    <div class="video-info">
+      <h4>${title}</h4>
+      <button class="btn-delete" onclick="document.getElementById('${id}').remove()">✕ Eliminar</button>
+    </div>`;
+
+  document.getElementById('videoGrid').appendChild(card);
+  document.getElementById('ytUrlInput').value = '';
+  document.getElementById('ytTitleInput').value = '';
+}
+</script>
+</body>
+</html>
